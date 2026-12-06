@@ -23,6 +23,7 @@ public class AbilityDamageEntityEvent extends Event implements Cancellable {
 	private final Ability ability;
 	private double damage;
 	private double damageBonus = 0;
+	private double armorPiercing = 0;
 	private final boolean ignoreArmor;
 
 	/**
@@ -82,6 +83,23 @@ public class AbilityDamageEntityEvent extends Event implements Cancellable {
 	 */
 	public double getFinalDamage() {
 		return Math.max(0, this.damage * (1 + this.damageBonus));
+	}
+
+	/**
+	 * Adds to the fraction of the target's armor this damage ignores, e.g. 0.1 for 10% more. It's added to the
+	 * percentage configured in Properties.IgnoreArmorPercentage, and the total never goes above 100%.
+	 *
+	 * @param amount the fraction of armor to ignore on top of the configured amount
+	 */
+	public void addArmorPiercing(final double amount) {
+		this.armorPiercing += amount;
+	}
+
+	/**
+	 * @return the total of every amount added with {@link #addArmorPiercing(double)}
+	 */
+	public double getArmorPiercing() {
+		return this.armorPiercing;
 	}
 
 	/**

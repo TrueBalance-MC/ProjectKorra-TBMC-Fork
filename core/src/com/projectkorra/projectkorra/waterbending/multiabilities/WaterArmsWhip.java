@@ -174,7 +174,7 @@ public class WaterArmsWhip extends WaterAbility {
 		if (!hasAbility(this.player, WaterArms.class)) {
 			this.remove();
 			return;
-		} else if (this.player.isDead() || !this.player.isOnline()) {
+		} else if (this.player.isDead() || !GeneralMethods.isOnline(this.player)) {
 			this.remove();
 			return;
 		}

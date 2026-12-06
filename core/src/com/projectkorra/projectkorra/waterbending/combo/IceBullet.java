@@ -262,7 +262,7 @@ public class IceBullet extends IceAbility implements ComboAbility {
 
 	@Override
 	public void progress() {
-		if (this.player.isDead() || !this.player.isOnline()) {
+		if (this.player.isDead() || !GeneralMethods.isOnline(this.player)) {
 			this.remove();
 			return;
 		}

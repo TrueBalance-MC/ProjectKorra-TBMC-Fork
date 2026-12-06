@@ -128,7 +128,7 @@ public class AirSpout extends AirAbility {
 
 	@Override
 	public void progress() {
-		if (this.player.isDead() || !this.player.isOnline() || !this.bPlayer.canBendIgnoreBinds(this) || !this.bPlayer.canBind(this)) {
+		if (this.player.isDead() || !GeneralMethods.isOnline(this.player) || !this.bPlayer.canBendIgnoreBinds(this) || !this.bPlayer.canBind(this)) {
 			this.remove();
 			return;
 		} else if (this.duration != 0 && System.currentTimeMillis() > this.getStartTime() + this.duration) {

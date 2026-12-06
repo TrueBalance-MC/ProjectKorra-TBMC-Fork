@@ -3,6 +3,7 @@ package com.projectkorra.projectkorra.jing;
 import com.projectkorra.projectkorra.BendingPlayer;
 import com.projectkorra.projectkorra.Element;
 import com.projectkorra.projectkorra.Element.SubElement;
+import com.projectkorra.projectkorra.ProjectKorra;
 import com.projectkorra.projectkorra.ability.CoreAbility;
 import com.projectkorra.projectkorra.configuration.ConfigManager;
 import org.bukkit.Bukkit;
@@ -69,7 +70,13 @@ public final class JingManager {
 		if (!Bukkit.getPluginManager().isPluginEnabled("DynamicTools")) {
 			return JingStats.NONE;
 		}
-		return DynamicToolsHook.read(player);
+		try {
+			return DynamicToolsHook.read(player);
+		} catch (final RuntimeException e) {
+			// A badly made item shouldn't stop the player bending. This is cached until their gear changes, so it's logged once.
+			ProjectKorra.log.warning("Couldn't read the jing of " + player.getName() + "'s gear, so they have none for now: " + e);
+			return JingStats.NONE;
+		}
 	}
 
 	/**

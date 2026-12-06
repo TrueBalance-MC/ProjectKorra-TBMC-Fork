@@ -87,12 +87,22 @@ public class AirSweep extends AirAbility implements ComboAbility {
 		if (collision.isRemovingFirst()) {
 			final ArrayList<BukkitRunnable> newTasks = new ArrayList<>();
 			final double collisionDistanceSquared = Math.pow(this.getCollisionRadius() + collision.getAbilitySecond().getCollisionRadius(), 2);
-			// Remove all of the streams that are by this specific ourLocation.
-			// Don't just do a single stream at a time or this algorithm becomes O(n^2) with Collision's detection algorithm.
+			// TBMC: removes the streams touching any part of the other ability, not just where the collision was found.
+			// Only one collision is found per tick, so against a wall (SurgeWall) most of the streams passed through it
+			final List<Location> blocking = new ArrayList<>(collision.getAbilitySecond().getLocations());
+			blocking.add(collision.getLocationSecond());
 			for (final BukkitRunnable task : this.getTasks()) {
 				if (task instanceof FireComboStream) {
 					final FireComboStream stream = (FireComboStream) task;
-					if (stream.getLocation().distanceSquared(collision.getLocationSecond()) > collisionDistanceSquared) {
+					boolean touching = false;
+					for (final Location other : blocking) {
+						if (other != null && other.getWorld() == stream.getLocation().getWorld()
+								&& stream.getLocation().distanceSquared(other) <= collisionDistanceSquared) {
+							touching = true;
+							break;
+						}
+					}
+					if (!touching) {
 						newTasks.add(stream);
 					} else {
 						stream.cancel();
@@ -120,7 +130,7 @@ public class AirSweep extends AirAbility implements ComboAbility {
 	@Override
 	public void progress() {
 		this.progressCounter++;
-		if (this.player.isDead() || !this.player.isOnline()) {
+		if (this.player.isDead() || !GeneralMethods.isOnline(this.player)) {
 			this.remove();
 			return;
 		} else if (this.currentLoc != null && GeneralMethods.isRegionProtectedFromBuild(this, this.currentLoc)) {

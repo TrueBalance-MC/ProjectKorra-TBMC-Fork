@@ -95,7 +95,7 @@ public class PhaseChange extends IceAbility {
 
 	@Override
 	public void progress() {
-		if (!this.player.isOnline() || this.player.isDead()) {
+		if (!GeneralMethods.isOnline(this.player) || this.player.isDead()) {
 			this.remove();
 			return;
 		}

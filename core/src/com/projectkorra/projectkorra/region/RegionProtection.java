@@ -1,5 +1,6 @@
 package com.projectkorra.projectkorra.region;
 
+import com.projectkorra.projectkorra.NPCBendingPlayer;
 import com.projectkorra.projectkorra.ProjectKorra;
 import com.projectkorra.projectkorra.ability.CoreAbility;
 import com.projectkorra.projectkorra.hooks.RegionProtectionHook;
@@ -84,6 +85,9 @@ public class RegionProtection {
      * @return True if the region is protected by other plugins
      */
     public static boolean isRegionProtected(@NotNull Player player, @Nullable Location location, @Nullable CoreAbility ability) {
+        if (NPCBendingPlayer.ignoresRegionProtection(player)) {
+            return false;
+        }
         final String playerName = player.getName();
         final Block block = location != null ? location.getBlock() : player.getLocation().getBlock();
         final Map<Block, BlockCacheElement> blockMap = BLOCK_CACHE.computeIfAbsent(playerName, name -> new ConcurrentHashMap<>());

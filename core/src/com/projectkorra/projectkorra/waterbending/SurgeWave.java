@@ -420,7 +420,7 @@ public class SurgeWave extends WaterAbility {
 	}
 
 	public void returnWater() {
-		if (this.location != null && this.player.isOnline()) {
+		if (this.location != null && GeneralMethods.isOnline(this.player)) {
 			new WaterReturn(this.player, this.location.getBlock());
 		}
 	}

@@ -576,9 +576,29 @@ public class SurgeWall extends WaterAbility {
 		return false;
 	}
 
+	/**
+	 * TBMC: big enough that nothing slips diagonally between the wall's blocks
+	 */
+	@Override
+	public double getCollisionRadius() {
+		return 0.75;
+	}
+
+	/**
+	 * TBMC: the wall's blocks, so other abilities collide with the whole wall. The wall is only rebuilt every interval
+	 * and only newly added blocks were listed, so the wall usually had no locations and nothing collided with it
+	 */
 	@Override
 	public List<Location> getLocations() {
-		return this.locations;
+		final List<Location> wall = new ArrayList<>();
+		if (this.forming) {
+			for (final Map.Entry<Block, Player> entry : WALL_BLOCKS.entrySet()) {
+				if (entry.getValue() == this.player) {
+					wall.add(entry.getKey().getLocation().add(0.5, 0.5, 0.5));
+				}
+			}
+		}
+		return wall;
 	}
 
 	public boolean isProgressing() {

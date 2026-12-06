@@ -418,7 +418,7 @@ public class Lightning extends LightningAbility {
 	 **/
 	@Override
 	public void progress() {
-		if (this.player.isDead() || !this.player.isOnline()) {
+		if (this.player.isDead() || !GeneralMethods.isOnline(this.player)) {
 			this.removeWithTasks();
 			return;
 		} else if (!this.bPlayer.canBendIgnoreCooldowns(this)) {

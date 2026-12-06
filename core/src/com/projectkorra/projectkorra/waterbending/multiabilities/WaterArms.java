@@ -436,7 +436,7 @@ public class WaterArms extends WaterAbility {
 	public void remove() {
 		super.remove();
 		MultiAbilityManager.unbindMultiAbility(this.player);
-		if (this.player.isOnline()) {
+		if (GeneralMethods.isOnline(this.player)) {
 			this.bPlayer.addCooldown("WaterArms", this.cooldown);
 		}
 		new WaterReturn(this.player, this.player.getLocation().getBlock());

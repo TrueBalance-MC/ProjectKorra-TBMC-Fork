@@ -180,7 +180,7 @@ public class AirSuction extends AirAbility {
 
 	@Override
 	public void progress() {
-		if (this.player.isDead() || !this.player.isOnline()) {
+		if (this.player.isDead() || !GeneralMethods.isOnline(this.player)) {
 			this.remove();
 			return;
 		}
@@ -242,7 +242,7 @@ public class AirSuction extends AirAbility {
 
 			this.advanceLocation();
 		} else {
-			if (bPlayer == null || player.isDead() || !player.isOnline()) {
+			if (bPlayer == null || player.isDead() || !GeneralMethods.isOnline(player)) {
 				return;
 			} else if (!origin.getWorld().equals(player.getWorld())) {
 				remove();

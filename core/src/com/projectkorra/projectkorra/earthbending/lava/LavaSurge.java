@@ -189,7 +189,7 @@ public class LavaSurge extends LavaAbility {
 	@Override
 	public void progress() {
 		final long curTime = System.currentTimeMillis();
-		if (!this.player.isOnline() || this.player.isDead()) {
+		if (!GeneralMethods.isOnline(this.player) || this.player.isDead()) {
 			this.remove();
 			return;
 		} else if (!this.hasSurgeStarted && !this.bPlayer.getBoundAbilityName().equals(this.getName())) {

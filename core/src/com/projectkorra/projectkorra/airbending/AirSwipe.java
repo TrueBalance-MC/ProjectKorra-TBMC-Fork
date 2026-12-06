@@ -273,7 +273,7 @@ public class AirSwipe extends AirAbility {
 			return;
 		}
 
-		if (this.player.isDead() || !this.player.isOnline()) {
+		if (this.player.isDead() || !GeneralMethods.isOnline(this.player)) {
 			this.remove();
 			return;
 		}

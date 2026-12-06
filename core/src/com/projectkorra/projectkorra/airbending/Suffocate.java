@@ -153,7 +153,7 @@ public class Suffocate extends AirAbility {
 				i--;
 			} else if (target instanceof Player) {
 				final Player targPlayer = (Player) target;
-				if (!targPlayer.isOnline()) {
+				if (!GeneralMethods.isOnline(targPlayer)) {
 					this.breakSuffocateLocal(target);
 					i--;
 				}

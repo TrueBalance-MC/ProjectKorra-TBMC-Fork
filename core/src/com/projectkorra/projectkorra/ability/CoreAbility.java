@@ -1,5 +1,6 @@
 package com.projectkorra.projectkorra.ability;
 
+import com.projectkorra.projectkorra.GeneralMethods;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextDecoration;
@@ -261,7 +262,7 @@ public abstract class CoreAbility implements Ability {
 						continue;
 					}
 
-					if (!abil.getPlayer().isOnline()) { // This has to be before isDead as isDead.
+					if (!GeneralMethods.isOnline(abil.getPlayer())) { // This has to be before isDead as isDead.
 						abil.remove(); // will return true if they are offline.
 						continue;
 					} else if (abil.getPlayer().isDead()) {
@@ -270,7 +271,7 @@ public abstract class CoreAbility implements Ability {
 				} else if (abil.getPlayer().isDead()) {
 					abil.remove();
 					continue;
-				} else if (!abil.getPlayer().isOnline()) {
+				} else if (!GeneralMethods.isOnline(abil.getPlayer())) {
 					abil.remove();
 					continue;
 				}

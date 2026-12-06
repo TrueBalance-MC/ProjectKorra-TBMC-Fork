@@ -281,7 +281,7 @@ public class BendingPlayer extends OfflineBendingPlayer {
 			}
 		}
 
-		if (ability == null || !this.player.isOnline() || !ability.isEnabled()) {
+		if (ability == null || !GeneralMethods.isOnline(this.player) || !ability.isEnabled()) {
 			return false;
 		} else if (!this.player.hasPermission("bending.ability." + ability.getName())) {
 			return false;

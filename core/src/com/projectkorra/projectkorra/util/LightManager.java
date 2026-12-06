@@ -1,5 +1,6 @@
 package com.projectkorra.projectkorra.util;
 
+import com.projectkorra.projectkorra.GeneralMethods;
 import com.projectkorra.projectkorra.ProjectKorra;
 import io.papermc.paper.math.BlockPosition;
 import io.papermc.paper.math.Position;
@@ -162,7 +163,7 @@ public class LightManager {
         double maxDistanceSquared = Math.pow(Bukkit.getServer().getViewDistance() * 16, 2);
 
         observers.stream()
-                .filter(player -> player != null && player.isOnline() && !player.isDead() && player.getWorld().equals(targetWorld))
+                .filter(player -> player != null && GeneralMethods.isOnline(player) && !player.isDead() && player.getWorld().equals(targetWorld))
                 .filter(player -> player.getLocation().distanceSquared(location) <= maxDistanceSquared)
                 .forEach(player -> blockChangeQueue.add(new BlockChange(player, location, lightData)));
     }
@@ -179,7 +180,7 @@ public class LightManager {
                     .put(Position.block(blockChange.getLocation()), blockChange.getBlockData());
         }
         changes.forEach((player, blocks) -> {
-            if (player.isOnline()) {
+            if (GeneralMethods.isOnline(player)) {
                 player.sendMultiBlockChange(blocks);
             }
         });

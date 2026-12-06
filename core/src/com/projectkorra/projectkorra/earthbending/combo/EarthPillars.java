@@ -101,7 +101,7 @@ public class EarthPillars extends EarthAbility implements ComboAbility {
 			if (abil.isRemoved() && abil.isStarted()) {
 				final LivingEntity lent = this.entities.get(abil);
 				if (!lent.isDead()) {
-					if (lent instanceof Player && !((Player) lent).isOnline()) {
+					if (lent instanceof Player && !GeneralMethods.isOnline((Player) lent)) {
 						continue;
 					}
 					GeneralMethods.setVelocity(this, lent, new Vector(0, this.knockup, 0));

@@ -1,5 +1,6 @@
 package com.projectkorra.projectkorra.waterbending.combo;
 
+import com.projectkorra.projectkorra.GeneralMethods;
 import java.util.ArrayList;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -55,7 +56,7 @@ public class IceWave extends IceAbility implements ComboAbility {
 
 	@Override
 	public void progress() {
-		if (this.player.isDead() || !this.player.isOnline()) {
+		if (this.player.isDead() || !GeneralMethods.isOnline(this.player)) {
 			this.remove();
 			return;
 		}

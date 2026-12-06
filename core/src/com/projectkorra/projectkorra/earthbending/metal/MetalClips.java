@@ -230,7 +230,7 @@ public class MetalClips extends MetalAbility {
 		}
 
 		if (this.targetEntity != null) {
-			if ((this.targetEntity instanceof Player && !((Player) this.targetEntity).isOnline()) || this.targetEntity.isDead()) {
+			if ((this.targetEntity instanceof Player && !GeneralMethods.isOnline((Player) this.targetEntity)) || this.targetEntity.isDead()) {
 				this.remove();
 				return;
 			}

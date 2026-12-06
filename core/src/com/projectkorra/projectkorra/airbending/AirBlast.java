@@ -169,7 +169,7 @@ public class AirBlast extends AirAbility {
 
 		final Location origin = ORIGINS.get(player);
 		final BendingPlayer bPlayer = BendingPlayer.getBendingPlayer(player);
-		if (!player.isOnline()) {
+		if (!GeneralMethods.isOnline(player)) {
 			ORIGINS.remove(player); // Don't keep logged out players in memory
 			return;
 		} else if (bPlayer == null || player.isDead()) {
@@ -318,7 +318,7 @@ public class AirBlast extends AirAbility {
 
 	@Override
 	public void progress() {
-		if (this.player.isDead() || !this.player.isOnline()) {
+		if (this.player.isDead() || !GeneralMethods.isOnline(this.player)) {
 			this.remove();
 			return;
 		} else if (GeneralMethods.isRegionProtectedFromBuild(this, this.location)) {

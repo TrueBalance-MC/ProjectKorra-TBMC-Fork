@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
 import org.bukkit.Bukkit;
@@ -23,7 +24,8 @@ import com.projectkorra.projectkorra.util.ReflectionHandler;
 
 public class ComboManager {
 	private static final long CLEANUP_DELAY = 20 * 60;
-	private static final Map<String, ArrayList<AbilityInformation>> RECENTLY_USED = new ConcurrentHashMap<>();
+	// Keyed by UUID, not name: NPCs (like the TBMC Ruins Daofei) can share a name
+	private static final Map<UUID, ArrayList<AbilityInformation>> RECENTLY_USED = new ConcurrentHashMap<>();
 	private static final HashMap<String, ComboAbilityInfo> COMBO_ABILITIES = new HashMap<>();
 	private static final HashMap<String, String> AUTHORS = new HashMap<>();
 	private static final HashMap<String, String> DESCRIPTIONS = new HashMap<>();
@@ -96,7 +98,7 @@ public class ComboManager {
 	 */
 	public static void addRecentAbility(final Player player, final AbilityInformation info) {
 		ArrayList<AbilityInformation> list;
-		final String name = player.getName();
+		final UUID name = player.getUniqueId();
 		if (RECENTLY_USED.containsKey(name)) {
 			list = RECENTLY_USED.get(name);
 		} else {
@@ -113,8 +115,8 @@ public class ComboManager {
 	 * @param type The type of combo to remove
 	 */
 	public static void removeRecentType(final Player player, ClickType type) {
-		if (RECENTLY_USED.containsKey(player.getName())) {
-			ArrayList<AbilityInformation> list = RECENTLY_USED.get(player.getName());
+		if (RECENTLY_USED.containsKey(player.getUniqueId())) {
+			ArrayList<AbilityInformation> list = RECENTLY_USED.get(player.getUniqueId());
 
 			if (list.size() > 0) {
 				AbilityInformation last = list.get(list.size() - 1);
@@ -180,7 +182,7 @@ public class ComboManager {
 	 *         used abilities
 	 */
 	public static ArrayList<AbilityInformation> getRecentlyUsedAbilities(final Player player, final int amount) {
-		final String name = player.getName();
+		final UUID name = player.getUniqueId();
 		if (!RECENTLY_USED.containsKey(name)) {
 			return new ArrayList<AbilityInformation>();
 		}

@@ -92,7 +92,7 @@ public class WaterArmsFreeze extends IceAbility {
 
 	@Override
 	public void progress() {
-		if (this.player.isDead() || !this.player.isOnline()) {
+		if (this.player.isDead() || !GeneralMethods.isOnline(this.player)) {
 			this.remove();
 			return;
 		} else if (this.distanceTravelled > this.iceRange) {

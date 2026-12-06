@@ -142,7 +142,7 @@ public class WaterSpout extends WaterAbility {
 
 	@Override
 	public void progress() {
-		if (this.player.isDead() || !this.player.isOnline() || !this.bPlayer.canBendIgnoreBindsCooldowns(this)) {
+		if (this.player.isDead() || !GeneralMethods.isOnline(this.player) || !this.bPlayer.canBendIgnoreBindsCooldowns(this)) {
 			this.remove();
 			return;
 		} else if (this.duration != 0 && System.currentTimeMillis() > this.startTime + this.duration) {

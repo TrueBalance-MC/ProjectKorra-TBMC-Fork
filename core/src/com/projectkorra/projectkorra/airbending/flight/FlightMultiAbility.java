@@ -156,7 +156,7 @@ public class FlightMultiAbility extends FlightAbility implements MultiAbility {
 
 	@Override
 	public void progress() {
-		if (!this.player.isOnline() || this.player.isDead() || !this.bPlayer.canBendIgnoreBinds(this)) {
+		if (!GeneralMethods.isOnline(this.player) || this.player.isDead() || !this.bPlayer.canBendIgnoreBinds(this)) {
 			this.remove();
 			return;
 		}
@@ -316,7 +316,7 @@ public class FlightMultiAbility extends FlightAbility implements MultiAbility {
 		this.bPlayer.addCooldown(this);
 		MultiAbilityManager.unbindMultiAbility(this.player);
 		flying.remove(this.player.getUniqueId());
-		if (this.player.isOnline() && !this.player.isDead()) {
+		if (GeneralMethods.isOnline(this.player) && !this.player.isDead()) {
 			this.player.eject();
 		}
 		this.flightHandler.removeInstance(this.player, ID);

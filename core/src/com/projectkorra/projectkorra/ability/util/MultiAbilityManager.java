@@ -47,7 +47,7 @@ public class MultiAbilityManager {
 	 * @param multiAbility MultiAbility being bound
 	 */
 	public static void bindMultiAbility(final Player player, final String multiAbility) {
-		if (!player.isOnline()) {
+		if (!GeneralMethods.isOnline(player)) {
 			return;
 		}
 		

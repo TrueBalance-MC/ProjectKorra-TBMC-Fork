@@ -117,6 +117,16 @@ public class GeneralMethods {
 	public static final List<BlockFace> ADJACENT_SIDES = List.of(BlockFace.NORTH, BlockFace.EAST, BlockFace.SOUTH, BlockFace.WEST);
 
 	/**
+	 * Use this instead of {@link Player#isOnline()} for benders. Bending NPCs (see {@link NPCBendingPlayer}) aren't on
+	 * the server's player list, so isOnline() is always false for them.
+	 *
+	 * @return whether the player is online or is a bending NPC
+	 */
+	public static boolean isOnline(final Player player) {
+		return player != null && (player.isOnline() || NPCBendingPlayer.isNPC(player));
+	}
+
+	/**
 	 * Checks to see if an AbilityExists. Uses method
 	 * {@link CoreAbility#getAbility(String)} to check if it exists.
 	 *

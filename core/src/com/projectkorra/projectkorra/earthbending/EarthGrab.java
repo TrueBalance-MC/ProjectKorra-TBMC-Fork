@@ -106,7 +106,7 @@ public class EarthGrab extends EarthAbility {
 
 	@Override
 	public void progress() {
-		if (!this.player.isOnline() || this.player.isDead()) {
+		if (!GeneralMethods.isOnline(this.player) || this.player.isDead()) {
 			this.remove();
 			return;
 		}
@@ -114,7 +114,7 @@ public class EarthGrab extends EarthAbility {
 		if (this.target != null) {
 			if (this.target instanceof Player) {
 				final Player pt = (Player) this.target;
-				if (!pt.isOnline()) {
+				if (!GeneralMethods.isOnline(pt)) {
 					this.remove();
 					return;
 				}

@@ -154,7 +154,7 @@ public class AirBreath extends AirAbility {
     }
 
     private boolean shouldRemoveImmediately() {
-        return !player.isOnline() || player.isDead();
+        return !GeneralMethods.isOnline(player) || player.isDead();
     }
 
     private boolean shouldRemoveWithCooldown() {

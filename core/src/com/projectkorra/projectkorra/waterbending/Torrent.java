@@ -676,7 +676,7 @@ public class Torrent extends WaterAbility {
 			} else if (block.getBlock().getType() != Material.ICE) {
 				FROZEN_BLOCKS.remove(block);
 				continue;
-			} else if (!player.isOnline()) {
+			} else if (!GeneralMethods.isOnline(player)) {
 				thaw(block);
 				continue;
 			} else if (block.getBlock().getWorld() != player.getWorld()) {

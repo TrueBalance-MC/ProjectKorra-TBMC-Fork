@@ -150,7 +150,7 @@ public class IceBlast extends IceAbility {
 			this.progressing = false;
 		}
 
-		if (this.player.isOnline()) {
+		if (GeneralMethods.isOnline(this.player)) {
 			if (this.bPlayer != null) {
 				this.bPlayer.addCooldown(this);
 			}

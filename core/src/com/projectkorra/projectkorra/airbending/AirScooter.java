@@ -245,7 +245,7 @@ public class AirScooter extends AirAbility {
 	}
 
 	private void restoreSpeedEffect() {
-		if (this.storedSpeed == null || !this.player.isOnline() || this.player.isDead()) {
+		if (this.storedSpeed == null || !GeneralMethods.isOnline(this.player) || this.player.isDead()) {
 			return;
 		}
 		final PotionEffect effect = this.storedSpeed;

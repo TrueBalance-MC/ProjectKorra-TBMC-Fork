@@ -226,7 +226,7 @@ public class FrostBreath extends IceAbility implements SubAbility {
 
     @Override
     public void progress() {
-        if (!player.isSneaking() || !player.isOnline() || !bPlayer.canBend(this) || breathDuration + getStartTime() < System.currentTimeMillis()) {
+        if (!player.isSneaking() || !GeneralMethods.isOnline(player) || !bPlayer.canBend(this) || breathDuration + getStartTime() < System.currentTimeMillis()) {
             remove();
             bPlayer.addCooldown(this);
             return;

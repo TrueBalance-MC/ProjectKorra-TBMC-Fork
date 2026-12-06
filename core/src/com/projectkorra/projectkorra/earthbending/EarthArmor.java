@@ -608,7 +608,7 @@ public class EarthArmor extends EarthAbility {
 
 		final Location playerLoc = this.player.getLocation();
 
-		if (!this.player.isOnline() || this.player.isDead()) {
+		if (!GeneralMethods.isOnline(this.player) || this.player.isDead()) {
 			return false;
 
 		} else if (this.bPlayer.isOnCooldown("EarthArmor")) {

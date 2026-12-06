@@ -177,7 +177,7 @@ public class LavaFlow extends LavaAbility {
 			return;
 		} else if (this.removing) {
 			return;
-		} else if (this.player.isDead() || !this.player.isOnline() || this.player.getWorld() != this.world) {
+		} else if (this.player.isDead() || !GeneralMethods.isOnline(this.player) || this.player.getWorld() != this.world) {
 			this.removeSlowly();
 			return;
 		}

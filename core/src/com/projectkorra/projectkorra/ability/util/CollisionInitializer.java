@@ -123,7 +123,7 @@ public class CollisionInitializer {
 		CoreAbility.getAbility(IceWave.class);
 		final CoreAbility iceSpikeBlast = CoreAbility.getAbility(IceSpikeBlast.class);
 		CoreAbility.getAbility(OctopusForm.class);
-		CoreAbility.getAbility(SurgeWall.class);
+		final CoreAbility surgeWall = CoreAbility.getAbility(SurgeWall.class);
 		CoreAbility.getAbility(SurgeWave.class);
 		CoreAbility.getAbility(Torrent.class);
 		CoreAbility.getAbility(TorrentWave.class);
@@ -159,8 +159,11 @@ public class CollisionInitializer {
 
 		this.collisionManager.addCollision(new Collision(airSwipe, airSwipe, false, false));
 
-		this.collisionManager.addCollision(new Collision(airShield, airSwipe, false, false));
-		this.collisionManager.addCollision(new Collision(airShield, airSweep, false, false));
+		// TBMC: shields block AirSwipe and AirSweep (AirBlast and AirSuction still pass through them)
+		this.collisionManager.addCollision(new Collision(airShield, airSwipe, false, true));
+		this.collisionManager.addCollision(new Collision(airShield, airSweep, false, true));
+		// Both are large abilities, which also registers AirSweep -> AirShield removing both, so AirSweep broke the shield
+		this.collisionManager.addCollision(new Collision(airSweep, airShield, true, false));
 		this.collisionManager.addCollision(new Collision(airShield, fireBlastCharged, false, false));
 		this.collisionManager.addCollision(new Collision(airShield, airStream, false, true));
 
@@ -171,6 +174,10 @@ public class CollisionInitializer {
 		this.collisionManager.addCollision(new Collision(fireShield, waterManipulation, false, true));
 		this.collisionManager.addCollision(new Collision(fireShield, earthBlast, false, true));
 		this.collisionManager.addCollision(new Collision(fireShield, airSweep, false, true));
+		this.collisionManager.addCollision(new Collision(fireShield, airSwipe, false, true));
+
+		this.collisionManager.addCollision(new Collision(surgeWall, airSwipe, false, true));
+		this.collisionManager.addCollision(new Collision(surgeWall, airSweep, false, true));
 
 		this.collisionManager.addCollision(new Collision(fireManipulation, airBlast, false, true));
 		this.collisionManager.addCollision(new Collision(fireManipulation, airSuction, false, true));

@@ -191,6 +191,8 @@ public class DamageHandler {
 		if (entity instanceof LivingEntity && !damageEvent.isCancelled()) {
 			LivingEntity lent = (LivingEntity) entity;
 			damage = damageEvent.getFinalDamage();
+			// Armor piercing added by listeners (e.g. accessories) stacks with the configured percentage
+			percentage = Math.max(0, Math.min(1, percentage + damageEvent.getArmorPiercing()));
 
 			if (lent.getHealth() - damage <= 0 && !entity.isDead()) {
 				final EntityBendingDeathEvent event = new EntityBendingDeathEvent(entity, damage, ability);
