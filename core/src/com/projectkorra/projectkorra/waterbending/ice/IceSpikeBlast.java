@@ -143,7 +143,7 @@ public class IceSpikeBlast extends IceAbility {
 		} else if (!this.bPlayer.getBoundAbilityName().equals(this.getName()) && this.prepared) {
 			this.remove();
 			return;
-		} else if (this.prepared && !isWaterbendable(this.sourceBlock)) {
+		} else if (this.prepared && (this.sourceBlock == null || !isWaterbendable(this.sourceBlock))) {
 			this.remove();
 			return;
 		}
@@ -407,6 +407,10 @@ public class IceSpikeBlast extends IceAbility {
 
 				if (iceSpike.progressing) {
 					WaterReturn.emptyWaterBottle(player);
+				} else if (iceSpike.isStarted()) {
+					// The throw failed (target too close), and the bottle's water is about to be put back, so nothing is
+					// left to hold
+					iceSpike.remove();
 				}
 				block.setType(state.getType());
 				block.setBlockData(state.getBlockData());
